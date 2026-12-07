@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management — Borrowing History</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="books.css" />
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body>
+
+  <!-- ======= TOP NAVBAR (نفس هيكل Home و Books و Member) ======= -->
+  <header class="navbar">
+    <a href="home.html" class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <div class="brand-name">Classic Library</div>
+        <div class="brand-sub">Comfort & Knowledge</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="home.html" class="nav-item" data-role="guest m l">Home</a>
+      <a href="books.html" class="nav-item" data-role="guest m l">Book Catalog</a>
+      <a href="member.html" class="nav-item" data-role="m l">Member Dashboard</a>
+      <a href="history.html" class="nav-item active" data-role="m l">Borrowing History</a>
+      <a href="admin.html" class="nav-item nav-admin" data-role="l">Librarian Dashboard</a>
+      <a href="return-book.html" class="nav-item nav-admin" data-role="l">Return Book</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-accent" id="loginBtn">👤 Login</a>
+
+      <div class="member-menu-wrap" id="memberMenuWrap" style="display: none;">
+        <button class="member-trigger" id="memberTrigger" type="button">
+          <span class="avatar" id="userAvatar">M</span>
+          <span id="userNameDisplay">Member</span>
+          <span class="role-badge" id="userRoleBadge">Member</span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="member-dropdown" id="memberDropdown">
+          <div class="dd-header">
+            <div class="dd-name" id="ddFullName">Member Name</div>
+            <div class="dd-id" id="ddMemberId">ID: LIB-0000</div>
+          </div>
+
+          <div class="dd-stats">
+            <div class="dd-stat">
+              <strong id="ddLoansCount">0</strong>
+              <span>Active Loans</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddDueDate">-</strong>
+              <span>Next Due</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddFines">$0</strong>
+              <span>Fines</span>
+            </div>
+          </div>
+
+          <div class="dd-section-title">📩 Personal Notifications</div>
+          <ul class="dd-notif-list" id="ddPersonalNotifs"></ul>
+
+          <div class="dd-footer">
+            <a href="member.html" class="btn btn-primary btn-sm">My Full Dashboard</a>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= BORROWING HISTORY CONTENT ======= -->
+  <main class="container history-container">
+    <section class="page-header">
+      <div>
+        <h1>📜 Borrowing History</h1>
+        <p class="section-sub">Review your past and current book loans, due dates, return dates, and fines.</p>
+      </div>
+      <a href="member.html" class="btn btn-outline">← Back to Dashboard</a>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="history-stats">
+      <div class="stat-box">
+        <span>Total Records</span>
+        <strong id="histTotalCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Returned Books</span>
+        <strong id="histReturnedCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Active / Late</span>
+        <strong id="histOpenCount">0</strong>
+      </div>
+    </section>
+
+    <!-- Search & Status Filter -->
+    <section class="history-toolbar">
+      <input
+        type="text"
+        id="historySearchInput"
+        class="search-input"
+        placeholder="Search by book title or author..."
+      />
+      <select id="historyStatusFilter" class="select-control">
+        <option value="all">All Statuses</option>
+        <option value="Returned">Returned</option>
+        <option value="Active">Active</option>
+        <option value="Late">Late</option>
+      </select>
+    </section>
+
+    <!-- History Table -->
+    <section class="history-card">
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Author</th>
+              <th>Borrowed Date</th>
+              <th>Due Date</th>
+              <th>Returned Date</th>
+              <th>Fine</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Classic Library Management System
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

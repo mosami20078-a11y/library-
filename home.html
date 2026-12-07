@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management — Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+  <!-- ======= TOP NAVBAR ======= -->
+  <header class="navbar">
+    <a href="home.html" class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <div class="brand-name">Classic Library</div>
+        <div class="brand-sub">Comfort & Knowledge</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <!-- للجميع -->
+      <a href="home.html" class="nav-item active" data-role="guest m l">Home</a>
+      <a href="books.html" class="nav-item" data-role="guest m l">Book Catalog</a>
+
+      <!-- للميمبر والأدمن -->
+      <a href="member.html" class="nav-item" data-role="m l">Member Dashboard</a>
+      <a href="history.html" class="nav-item" data-role="m l">Borrowing History</a>
+
+      <!-- للأدمن / أمين المكتبة فقط -->
+      <a href="admin.html" class="nav-item nav-admin" data-role="l">Librarian Dashboard</a>
+      <a href="return-book.html" class="nav-item nav-admin" data-role="l">Return Book</a>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- زرار الدخول للزائر -->
+      <a href="login.html" class="btn btn-accent" id="loginBtn">👤 Login</a>
+
+      <!-- قائمة تفاصيل الميمبر/المستخدم بعد تسجيل الدخول -->
+      <div class="member-menu-wrap" id="memberMenuWrap" style="display: none;">
+        <button class="member-trigger" id="memberTrigger" type="button">
+          <span class="avatar" id="userAvatar">M</span>
+          <span id="userNameDisplay">Member</span>
+          <span class="role-badge" id="userRoleBadge">Member</span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="member-dropdown" id="memberDropdown">
+          <div class="dd-header">
+            <div class="dd-name" id="ddFullName">Member Name</div>
+            <div class="dd-id" id="ddMemberId">ID: LIB-0000</div>
+          </div>
+
+          <div class="dd-stats">
+            <div class="dd-stat">
+              <strong id="ddLoansCount">0</strong>
+              <span>Active Loans</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddDueDate">-</strong>
+              <span>Next Due</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddFines">$0</strong>
+              <span>Fines</span>
+            </div>
+          </div>
+
+          <div class="dd-section-title">📩 Personal Notifications</div>
+          <ul class="dd-notif-list" id="ddPersonalNotifs">
+            <!-- تُملى تلقائياً من JS -->
+          </ul>
+
+          <div class="dd-footer">
+            <a href="member.html" class="btn btn-primary btn-sm">My Full Dashboard</a>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= HERO SECTION WITH READING BACKGROUND ======= -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-pill">✨ Welcome to Your Digital & Classic Library</span>
+      <h1>Discover, Borrow & Read Without Limits</h1>
+      <p>
+        Explore thousands of curated titles, check real-time copy availability, reserve your next read,
+        and keep track of due dates effortlessly.
+      </p>
+
+      <!-- شريط البحث السريع -->
+      <div class="hero-search">
+        <input
+          type="text"
+          id="heroSearchInput"
+          placeholder="Search by book title, author, or category..."
+        />
+        <button class="btn btn-accent" id="heroSearchBtn" type="button">🔎 Search</button>
+      </div>
+
+      <div class="hero-quick-links">
+        <a href="books.html" class="btn btn-light">📚 Browse Full Catalog</a>
+        <a href="login.html" class="btn btn-outline-light" id="heroLoginCta">🔑 Member / Librarian Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FEATURED BOOKS SECTION ======= -->
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h2>📖 Highlighted & Featured Books</h2>
+        <p class="section-sub">Check live availability or open the full catalog for more titles.</p>
+      </div>
+      <a href="books.html" class="btn btn-primary">View All Catalog →</a>
+    </div>
+
+    <div class="books-grid" id="booksGrid">
+      <!-- الكروت بتظهر تلقائياً من app.js -->
+    </div>
+  </main>
+
+  <!-- ======= FLOATING GENERAL NOTIFICATIONS CIRCLE ======= -->
+  <div class="floating-notif">
+    <div class="notif-popover" id="generalNotifPopover">
+      <div class="popover-head">
+        <span>📢 Library Announcements & Alerts</span>
+        <button type="button" id="closePopoverBtn">✕</button>
+      </div>
+      <ul class="popover-list" id="generalNotifList">
+        <!-- الرسايل العامة بتظهر هنا -->
+      </ul>
+    </div>
+
+    <button class="notif-fab" id="generalNotifBtn" type="button" title="General Notifications">
+      💬
+      <span class="notif-dot" id="generalNotifCount">3</span>
+    </button>
+  </div>
+
+  <footer class="footer">
+    © <span id="year"></span> Classic Library Management System
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

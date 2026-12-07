@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management — Librarian Dashboard</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="books.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ======= TOP NAVBAR ======= -->
+  <header class="navbar">
+    <a href="home.html" class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <div class="brand-name">Classic Library</div>
+        <div class="brand-sub">Comfort & Knowledge</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="home.html" class="nav-item" data-role="guest m l">Home</a>
+      <a href="books.html" class="nav-item" data-role="guest m l">Book Catalog</a>
+      <a href="member.html" class="nav-item" data-role="m l">Member Dashboard</a>
+      <a href="history.html" class="nav-item" data-role="m l">Borrowing History</a>
+      <a href="admin.html" class="nav-item nav-admin active" data-role="l">Librarian Dashboard</a>
+      <a href="return-book.html" class="nav-item nav-admin" data-role="l">Return Book</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-accent" id="loginBtn">👤 Login</a>
+
+      <div class="member-menu-wrap" id="memberMenuWrap" style="display: none;">
+        <button class="member-trigger" id="memberTrigger" type="button">
+          <span class="avatar" id="userAvatar">L</span>
+          <span id="userNameDisplay">Librarian</span>
+          <span class="role-badge" id="userRoleBadge">Librarian</span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="member-dropdown" id="memberDropdown">
+          <div class="dd-header">
+            <div class="dd-name" id="ddFullName">Librarian Name</div>
+            <div class="dd-id" id="ddMemberId">ID: LIB-0000</div>
+          </div>
+
+          <div class="dd-stats">
+            <div class="dd-stat">
+              <strong id="ddLoansCount">0</strong>
+              <span>Active Loans</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddDueDate">-</strong>
+              <span>Next Due</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddFines">$0</strong>
+              <span>Fines</span>
+            </div>
+          </div>
+
+          <div class="dd-section-title">📩 Personal Notifications</div>
+          <ul class="dd-notif-list" id="ddPersonalNotifs"></ul>
+
+          <div class="dd-footer">
+            <a href="member.html" class="btn btn-primary btn-sm">My Full Dashboard</a>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= LIBRARIAN DASHBOARD CONTENT ======= -->
+  <main class="container admin-container">
+    <section class="admin-hero">
+      <div>
+        <span class="eyebrow">🛠️ Librarian Workspace</span>
+        <h1>Librarian Dashboard</h1>
+        <p class="section-sub">Manage books, review borrow requests, track pre-booking queues, and update inventory.</p>
+      </div>
+      <div class="admin-hero-actions">
+        <a href="books.html" class="btn btn-outline">View Catalog</a>
+        <a href="return-book.html" class="btn btn-accent">↩ Return Book</a>
+      </div>
+    </section>
+
+    <div class="admin-alert" id="adminFeedback" style="display: none;"></div>
+
+    <!-- 4 KPI Cards -->
+    <section class="admin-kpi-grid">
+      <div class="admin-kpi">
+        <span>Total Books</span>
+        <strong id="admTotalBooks">0</strong>
+      </div>
+      <div class="admin-kpi">
+        <span>Total Copies</span>
+        <strong id="admTotalCopies">0</strong>
+      </div>
+      <div class="admin-kpi">
+        <span>Pending Requests</span>
+        <strong id="admPendingCount">0</strong>
+      </div>
+      <div class="admin-kpi">
+        <span>Pre-Bookings</span>
+        <strong id="admQueueCount">0</strong>
+      </div>
+    </section>
+
+    <!-- Add New Book Form -->
+    <section class="admin-panel">
+      <h2>➕ Add New Book</h2>
+      <p class="section-sub">Add a new book directly to the shared library catalog.</p>
+
+      <form class="add-book-form" id="addBookForm">
+        <div class="form-group">
+          <label for="newBookTitle">Book Title</label>
+          <input type="text" id="newBookTitle" class="form-input" placeholder="e.g., Domain-Driven Design" required />
+        </div>
+
+        <div class="form-group">
+          <label for="newBookAuthor">Author</label>
+          <input type="text" id="newBookAuthor" class="form-input" placeholder="e.g., Eric Evans" required />
+        </div>
+
+        <div class="form-group">
+          <label for="newBookGenre">Genre</label>
+          <select id="newBookGenre" class="select-control">
+            <option value="Software">Software</option>
+            <option value="Self-Growth">Self-Growth</option>
+            <option value="Programming">Programming</option>
+            <option value="Architecture">Architecture</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="newBookCopies">Copies</label>
+          <input type="number" id="newBookCopies" class="form-input" min="0" value="2" required />
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="newBookDesc">Description</label>
+          <input type="text" id="newBookDesc" class="form-input" placeholder="Short summary of the book..." />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Book to Catalog</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Membership Requests Table -->
+    <section class="admin-panel">
+      <h2>👥 Membership Requests</h2>
+      <p class="section-sub">Approve or reject new member registration requests.</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Member ID</th>
+              <th>Username</th>
+              <th>Email & Phone</th>
+              <th>Requested At</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="membershipRequestsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Borrow Requests Table -->
+    <section class="admin-panel">
+      <h2>📥 Borrow Requests</h2>
+      <p class="section-sub">Approve or reject incoming member borrow requests.</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Book Title</th>
+              <th>Requested At</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="borrowRequestsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Books Inventory Table -->
+    <section class="admin-panel">
+      <h2>📚 Books Inventory</h2>
+      <p class="section-sub">Adjust available copy counts or remove books from the catalog.</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Genre</th>
+              <th>Copies</th>
+              <th>Controls</th>
+            </tr>
+          </thead>
+          <tbody id="adminBooksBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pre-Booking Queue Table -->
+    <section class="admin-panel">
+      <h2>📌 Pre-Booking Queue</h2>
+      <p class="section-sub">Members waiting for out-of-stock books.</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Book Title</th>
+              <th>Joined At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="preBookingBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Classic Library Management System
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

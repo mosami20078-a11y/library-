@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management — Member Dashboard</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="books.css" />
+  <link rel="stylesheet" href="member.css" />
+</head>
+<body>
+
+  <!-- ======= TOP NAVBAR (نفس هيكل Home و Books) ======= -->
+  <header class="navbar">
+    <a href="home.html" class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <div class="brand-name">Classic Library</div>
+        <div class="brand-sub">Comfort & Knowledge</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="home.html" class="nav-item" data-role="guest m l">Home</a>
+      <a href="books.html" class="nav-item" data-role="guest m l">Book Catalog</a>
+      <a href="member.html" class="nav-item active" data-role="m l">Member Dashboard</a>
+      <a href="history.html" class="nav-item" data-role="m l">Borrowing History</a>
+      <a href="admin.html" class="nav-item nav-admin" data-role="l">Librarian Dashboard</a>
+      <a href="return-book.html" class="nav-item nav-admin" data-role="l">Return Book</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-accent" id="loginBtn">👤 Login</a>
+
+      <div class="member-menu-wrap" id="memberMenuWrap" style="display: none;">
+        <button class="member-trigger" id="memberTrigger" type="button">
+          <span class="avatar" id="userAvatar">M</span>
+          <span id="userNameDisplay">Member</span>
+          <span class="role-badge" id="userRoleBadge">Member</span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="member-dropdown" id="memberDropdown">
+          <div class="dd-header">
+            <div class="dd-name" id="ddFullName">Member Name</div>
+            <div class="dd-id" id="ddMemberId">ID: LIB-0000</div>
+          </div>
+
+          <div class="dd-stats">
+            <div class="dd-stat">
+              <strong id="ddLoansCount">0</strong>
+              <span>Active Loans</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddDueDate">-</strong>
+              <span>Next Due</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddFines">$0</strong>
+              <span>Fines</span>
+            </div>
+          </div>
+
+          <div class="dd-section-title">📩 Personal Notifications</div>
+          <ul class="dd-notif-list" id="ddPersonalNotifs"></ul>
+
+          <div class="dd-footer">
+            <a href="member.html" class="btn btn-primary btn-sm">My Full Dashboard</a>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= MEMBER DASHBOARD CONTENT ======= -->
+  <main class="container member-container">
+    <section class="member-hero">
+      <div>
+        <span class="eyebrow">👤 Member Workspace</span>
+        <h1 id="memberWelcomeTitle">Welcome Back, Member</h1>
+        <p class="section-sub" id="memberMetaSub">Membership ID: LIB-2026 · Track loans, requests, pre-bookings, and alerts.</p>
+      </div>
+      <div class="member-hero-actions">
+        <a href="books.html" class="btn btn-accent">+ Browse Books</a>
+        <a href="history.html" class="btn btn-outline">Borrowing History</a>
+      </div>
+    </section>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Active Loans</span>
+        <strong class="kpi-value" id="kpiActiveLoans">0</strong>
+        <span class="kpi-note">Books currently with you</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pending Requests</span>
+        <strong class="kpi-value" id="kpiPendingRequests">0</strong>
+        <span class="kpi-note">Awaiting librarian approval</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pre-Bookings</span>
+        <strong class="kpi-value" id="kpiPreBookings">0</strong>
+        <span class="kpi-note">In waitlist queue</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Fines Due</span>
+        <strong class="kpi-value" id="kpiFines">$0</strong>
+        <span class="kpi-note">Late return balance</span>
+      </div>
+    </section>
+
+    <!-- Active Loans Table -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <div>
+          <h2>📖 Active Borrowed Books</h2>
+          <p class="section-sub">Monitor due dates and return status.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Borrowed Date</th>
+              <th>Due Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="activeLoansBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pending Requests & Pre-Bookings -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <div>
+          <h2>⏳ Requests & Pre-Bookings</h2>
+          <p class="section-sub">Your submitted borrow requests and out-of-stock book queues.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Type</th>
+              <th>Date / Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="requestsQueueBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Personal Notifications -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <div>
+          <h2>🔔 Personal Notifications</h2>
+          <p class="section-sub">Updates about your library activity.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="clearNotifsBtn">Mark All Read</button>
+      </div>
+      <ul class="notif-panel-list" id="memberNotifsList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Classic Library Management System
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

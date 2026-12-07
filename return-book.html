@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management — Return Book</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="books.css" />
+  <link rel="stylesheet" href="return-book.css" />
+</head>
+<body>
+
+  <!-- ======= TOP NAVBAR ======= -->
+  <header class="navbar">
+    <a href="home.html" class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <div class="brand-name">Classic Library</div>
+        <div class="brand-sub">Comfort & Knowledge</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="home.html" class="nav-item" data-role="guest m l">Home</a>
+      <a href="books.html" class="nav-item" data-role="guest m l">Book Catalog</a>
+      <a href="member.html" class="nav-item" data-role="m l">Member Dashboard</a>
+      <a href="history.html" class="nav-item" data-role="m l">Borrowing History</a>
+      <a href="admin.html" class="nav-item nav-admin" data-role="l">Librarian Dashboard</a>
+      <a href="return-book.html" class="nav-item nav-admin active" data-role="l">Return Book</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-accent" id="loginBtn">👤 Login</a>
+
+      <div class="member-menu-wrap" id="memberMenuWrap" style="display: none;">
+        <button class="member-trigger" id="memberTrigger" type="button">
+          <span class="avatar" id="userAvatar">L</span>
+          <span id="userNameDisplay">Librarian</span>
+          <span class="role-badge" id="userRoleBadge">Librarian</span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="member-dropdown" id="memberDropdown">
+          <div class="dd-header">
+            <div class="dd-name" id="ddFullName">Librarian Name</div>
+            <div class="dd-id" id="ddMemberId">ID: LIB-0000</div>
+          </div>
+
+          <div class="dd-stats">
+            <div class="dd-stat">
+              <strong id="ddLoansCount">0</strong>
+              <span>Active Loans</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddDueDate">-</strong>
+              <span>Next Due</span>
+            </div>
+            <div class="dd-stat">
+              <strong id="ddFines">$0</strong>
+              <span>Fines</span>
+            </div>
+          </div>
+
+          <div class="dd-section-title">📩 Personal Notifications</div>
+          <ul class="dd-notif-list" id="ddPersonalNotifs"></ul>
+
+          <div class="dd-footer">
+            <a href="member.html" class="btn btn-primary btn-sm">My Full Dashboard</a>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= RETURN BOOK CONTENT ======= -->
+  <main class="container return-container">
+    <section class="return-hero">
+      <div>
+        <span class="eyebrow">↩ Circulation Desk</span>
+        <h1>Return Book</h1>
+        <p class="section-sub">Process returned books, restore inventory copies, calculate overdue fines, and update history.</p>
+      </div>
+      <div class="return-hero-actions">
+        <a href="admin.html" class="btn btn-outline">Librarian Dashboard</a>
+        <a href="history.html" class="btn btn-accent">View History</a>
+      </div>
+    </section>
+
+    <div class="return-alert" id="returnFeedback" style="display: none;"></div>
+
+    <!-- 3 Summary Cards -->
+    <section class="return-stats">
+      <div class="r-stat-card">
+        <span>Active Loans</span>
+        <strong id="retActiveCount">0</strong>
+      </div>
+      <div class="r-stat-card">
+        <span>Returned Today</span>
+        <strong id="retTodayCount">0</strong>
+      </div>
+      <div class="r-stat-card">
+        <span>Total Fines</span>
+        <strong id="retFinesTotal">$0</strong>
+      </div>
+    </section>
+
+    <!-- Return Form Card -->
+    <section class="return-panel">
+      <h2>📥 Process a Book Return</h2>
+      <p class="section-sub">Select an active borrowed book or enter the title and return date ($1/day late fee).</p>
+
+      <form class="return-form" id="returnBookForm">
+        <div class="r-field">
+          <label for="returnBookSelect">Active Borrowed Book</label>
+          <select id="returnBookSelect" class="select-control"></select>
+        </div>
+
+        <div class="r-field">
+          <label for="returnBookTitleInput">Or Book Title</label>
+          <input type="text" id="returnBookTitleInput" class="r-input" placeholder="e.g., Clean Code" />
+        </div>
+
+        <div class="r-field">
+          <label for="returnDateInput">Return Date</label>
+          <input type="date" id="returnDateInput" class="r-input" required />
+        </div>
+
+        <div class="r-field">
+          <label for="returnConditionSelect">Book Condition</label>
+          <select id="returnConditionSelect" class="select-control">
+            <option value="Good">Good Condition</option>
+            <option value="Minor Wear">Minor Wear</option>
+            <option value="Damaged">Damaged</option>
+          </select>
+        </div>
+
+        <div class="r-preview-box" id="finePreviewBox">
+          Estimated Fine: <strong>$0</strong> (On Time)
+        </div>
+
+        <div class="r-submit-wrap">
+          <button type="submit" class="btn btn-primary">Confirm Return</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Active Loans Quick Return Table -->
+    <section class="return-panel">
+      <h2>📖 Currently Borrowed Books</h2>
+      <p class="section-sub">Quickly select or return any active loan below.</p>
+      <div class="table-wrap">
+        <table class="return-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Borrowed Date</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="returnActiveLoansBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Classic Library Management System
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
